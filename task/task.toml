@@ -1,0 +1,23 @@
+artifacts = ["/app/ltv_report.json"]
+
+[task]
+name = "agent-eval/reconstruct-cohort-ltv"
+description = "Estimate target-cohort 24-month net LTV from censored account and delayed billing archives."
+
+[metadata]
+author_name = "ZeroDay-TheChosenNeo"
+author_email = "271747999+ZeroDay-TheChosenNeo@users.noreply.github.com"
+category = "data_science"
+subcategory = "causal_inference"
+task_objective = ["analyze", "compare_or_select"]
+artifact_type = ["generated_output_artifact"]
+domain = "subscription-revenue-analytics"
+tags = ["right-censoring", "delayed-reporting", "ltv", "covariate-shift", "randomized-calibration"]
+expert_time_estimate_hours = 7.0
+difficulty_explanation = """
+The large operational archive is both incomplete and assigned by prognosis, while reported
+refunds arrive selectively after churn. A much smaller mature randomized sample identifies the
+full horizon, but its baseline selection and target cohort mix still differ. Precise analyses
+that correct only follow-up, reporting, randomization, or population drift remain materially
+biased and can promote the wrong acquisition channel.
+"""
